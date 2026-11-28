@@ -1,1 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback</title>
 
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #06444c, #001c21);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            padding: 25px 0;
+        }
+
+        /* Heading section */
+
+        header {
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #00bce8, #50ded8);
+            color: #00252b;
+            padding: 9px 30px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 10px 0 5px;
+        }
+
+        .subtitle {
+            color: #adc6ce;
+            margin: 5px 0 15px;
+            font-size: 17px;
+        }
+
+        /* Overall rating */
+
+        .overall-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: #021c22;
+            border: 1px solid #14505c;
+            border-radius: 12px;
+            width: fit-content;
+            margin: 15px auto;
+            padding: 10px 35px;
+        }
+
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .score span {
+            font-size: 18px;
+            color: #adc6ce;
+        }
+
+        .rating-info {
+            border-left: 1px solid #16788a;
+            padding-left: 20px;
+        }
+
+        .stars {
+            color: #00c9ed;
+            font-size: 23px;
+            letter-spacing: 3px;
+        }
+
+        .rating-info small {
+            color: #adc6ce;
+            font-size: 12px;
+        }
+
+        /* Student review cards */
+
+        .reviews {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 20px 0 25px;
+        }
+
+        .review-card {
+            background: #021c22;
+            border: 1px solid #147386;
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 15px #00bce830;
+        }
+
+        .student {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00bce8, #43d9df);
+            color: #00252b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-info h3 {
+            font-size: 15px;
+            margin: 0 0 5px;
+        }
+
+        .student-info p {
+            font-size: 13px;
+            color: #adc6ce;
+            margin: 0;
+        }
+
+        .student-rating {
+            color: #26d4ed;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .review-card .stars {
+            font-size: 19px;
+            margin-top: 12px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #d6e3e7;
+            margin: 5px 0 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .date {
+            font-size: 12px;
+            color: #adc6ce;
+        }
+
+        /* Feedback form */
+
+        .feedback-box {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: #021c22;
+            border: 1px solid #147386;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .form-section {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .form-section h2 {
+            margin: 0 0 5px;
+            font-size: 24px;
+        }
+
+        .form-section p {
+            color: #adc6ce;
+            font-size: 14px;
+            margin: 5px 0 12px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 11px 14px;
+            background: #032a33;
+            border: 1px solid #16788a;
+            border-radius: 7px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #8faeb7;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #00c9ed;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 55px;
+            margin-top: 8px;
+        }
+
+        /* Clickable star rating */
+
+        .rating-input {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid #16788a;
+            border-radius: 7px;
+            background: #032a33;
+            margin-top: 8px;
+            padding: 5px 12px;
+        }
+
+        .rating-input button {
+            color: #52747d;
+            background: none;
+            border: none;
+            font-size: 25px;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .rating-input button.active {
+            color: #00c9ed;
+        }
+
+        .rating-label {
+            color: #adc6ce;
+            font-size: 12px;
+            margin-left: 12px;
+        }
+
+        /* Submit button */
+
+        .submit-btn {
+            background: linear-gradient(90deg, #00bce8, #39d9df);
+            color: #00252b;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #65e5ef;
+            box-shadow: 0 0 15px #00c9ed50;
+        }
+
+        /* Right side illustration */
+
+        .illustration {
+            width: 200px;
+            text-align: center;
+        }
+
+        .illustration svg {
+            width: 150px;
+            max-width: 100%;
+        }
+
+        .illustration p {
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        #message {
+            color: #50ded8;
+            font-size: 14px;
+        }
+
+        /* Mobile responsive design */
+
+        @media (max-width: 900px) {
+            .reviews {
+                grid-template-columns: 1fr;
+            }
+
+            .feedback-box {
+                flex-direction: column;
+            }
+
+            .form-section {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .input-row {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .overall-rating {
+                padding: 10px 15px;
+                gap: 10px;
+            }
+
+            .score {
+                font-size: 28px;
+            }
+
+            .stars {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Heading -->
+
+    <header>
+        <span class="badge">STUDENT FEEDBACK</span>
+
+        <h1>What Our Learners Say</h1>
+
+        <p class="subtitle">
+            Real experiences from our learning community
+        </p>
+
+        <div class="overall-rating">
+            <div class="score">
+                4.8 <span>/ 5</span>
+            </div>
+
+            <div class="rating-info">
+                <div class="stars">★★★★★</div>
+                <small>Based on 2,000+ reviews</small>
+            </div>
+        </div>
+    </header>
+
+    <!-- Student reviews -->
+
+    <section class="reviews" id="reviews">
+
+        <article class="review-card">
+            <div class="student">
+                <div class="avatar">MS</div>
+
+                <div class="student-info">
+                    <h3>Dhoni</h3>
+                    <p>AWS Cloud Practitioner</p>
+                </div>
+
+                <span class="student-rating">5.0 ★</span>
+            </div>
+
+            <div class="stars">★★★★★</div>
+
+            <p class="review-text">
+                "The course was easy to understand.
+                Practical examples helped me learn cloud
+                concepts from scratch."
+            </p>
+
+            <span class="date">◷ 2 days ago</span>
+        </article>
+
+        <article class="review-card">
+            <div class="student">
+                <div class="avatar">SP</div>
+
+                <div class="student-info">
+                    <h3>Sarah Priya</h3>
+                    <p>Web Development</p>
+                </div>
+
+                <span class="student-rating">5.0 ★</span>
+            </div>
+
+            <div class="stars">★★★★★</div>
+
+            <p class="review-text">
+                "The projects helped me improve my coding
+                skills and build confidence."
+            </p>
+
+            <span class="date">◷ 1 week ago</span>
+        </article>
+
+        <article class="review-card">
+            <div class="student">
+                <div class="avatar">RV</div>
+
+                <div class="student-info">
+                    <h3>Rohit</h3>
+                    <p>DevOps Fundamentals</p>
+                </div>
+
+                <span class="student-rating">4.5 ★</span>
+            </div>
+
+            <div class="stars">★★★★☆</div>
+
+            <p class="review-text">
+                "A great platform for beginners. The Linux
+                and Git lessons were really useful!"
+            </p>
+
+            <span class="date">◷ 2 weeks ago</span>
+        </article>
+
+    </section>
+
+    <!-- Feedback submission form -->
+
+    <section class="feedback-box">
+
+        <div class="form-section">
+
+            <h2>Share Your Experience</h2>
+
+            <p>
+                Your feedback helps other learners choose
+                the right course.
+            </p>
+
+            <form id="feedbackForm">
+
+                <div class="input-row">
+
+                    <input type="text"
+                           id="name"
+                           placeholder="Your name"
+                           aria-label="Your name"
+                           maxlength="60"
+                           required>
+
+                    <select id="course"
+                            aria-label="Select course"
+                            required>
+
+                        <option value="">Select course</option>
+
+                        <option>AWS Cloud Practitioner</option>
+
+                        <option>Web Development</option>
+
+                        <option>DevOps Fundamentals</option>
+
+                    </select>
+
+                </div>
+
+                <div class="rating-input">
+
+                    <button type="button" data-value="1"
+                            aria-label="1 star">★</button>
+                    <button type="button" data-value="2"
+                            aria-label="2 stars">★</button>
+                    <button type="button" data-value="3"
+                            aria-label="3 stars">★</button>
+                    <button type="button" data-value="4"
+                            aria-label="4 stars">★</button>
+                    <button type="button" data-value="5"
+                            aria-label="5 stars">★</button>
+
+                    <span class="rating-label" id="ratingLabel">
+                        Your rating
+                    </span>
+
+                </div>
+
+                <textarea id="review"
+                          placeholder="Write your review..."
+                          aria-label="Write your review"
+                          maxlength="1000"
+                          required></textarea>
+
+                <button type="submit" class="submit-btn">
+                    ➤ Submit Review
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+        </div>
+
+        <!-- Feedback illustration -->
+
+        <div class="illustration">
+
+            <svg viewBox="0 0 160 120"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M85 40 H130 Q150 40 150 60
+                         V80 Q150 95 135 95 H130
+                         V108 L110 95 H85 Z"
+                      fill="#073b4a"
+                      stroke="#14677d"
+                      stroke-width="3"/>
+
+                <path d="M40 10 H100 Q125 10 125 35
+                         V60 Q125 85 100 85 H65
+                         L40 103 V85 Q15 85 15 60
+                         V35 Q15 10 40 10 Z"
+                      fill="#032a33"
+                      stroke="#00c9ed"
+                      stroke-width="4"/>
+
+                <polygon points="70,25 78,42 97,45
+                                 83,58 87,77 70,68
+                                 53,77 57,58 43,45
+                                 62,42"
+                         fill="#20d4e9"/>
+
+            </svg>
+
+            <p>
+                Together, let's grow<br>
+                and learn better!
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- JavaScript functionality -->
+
+<script>
+
+    let selectedRating = 0;
+
+    const starButtons = document.querySelectorAll(
+        ".rating-input button"
+    );
+
+    const ratingLabel = document.getElementById("ratingLabel");
+
+    function updateStars(rating) {
+
+        selectedRating = rating;
+
+        starButtons.forEach(button => {
+
+            const value = Number(button.dataset.value);
+
+            button.classList.toggle(
+                "active", value <= rating
+            );
+
+            button.setAttribute(
+                "aria-pressed", value === rating
+            );
+
+        });
+
+        ratingLabel.textContent = rating
+            ? rating + " / 5"
+            : "Your rating";
+    }
+
+    starButtons.forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            updateStars(Number(this.dataset.value));
+
+        });
+
+    });
+
+    // Create a new review card
+
+    function displayReview(data) {
+
+        const card = document.createElement("article");
+
+        card.className = "review-card";
+
+        card.innerHTML = `
+            <div class="student">
+                <div class="avatar"></div>
+                <div class="student-info">
+                    <h3></h3>
+                    <p></p>
+                </div>
+                <span class="student-rating"></span>
+            </div>
+            <div class="stars"></div>
+            <p class="review-text"></p>
+            <span class="date"></span>
+        `;
+
+        const initials = data.name.trim()
+            .split(/\s+/)
+            .map(word => word[0])
+            .join("")
+            .substring(0, 2)
+            .toUpperCase();
+
+        card.querySelector(".avatar").textContent = initials;
+
+        card.querySelector("h3").textContent = data.name;
+
+        card.querySelector(".student-info p").textContent =
+            data.course;
+
+        card.querySelector(".student-rating").textContent =
+            data.rating.toFixed(1) + " ★";
+
+        card.querySelector(".stars").textContent =
+            "★".repeat(data.rating) +
+            "☆".repeat(5 - data.rating);
+
+        card.querySelector(".review-text").textContent =
+            '"' + data.review + '"';
+
+        card.querySelector(".date").textContent =
+            "◷ " + data.date;
+
+        document.getElementById("reviews").prepend(card);
+
+    }
+
+    // Load saved reviews
+
+    let savedReviews = [];
+
+    try {
+        savedReviews = JSON.parse(
+            localStorage.getItem("studentReviews") || "[]"
+        );
+
+        if (!Array.isArray(savedReviews)) {
+            savedReviews = [];
+        }
+
+    } catch (error) {
+        savedReviews = [];
+    }
+
+    savedReviews.forEach(displayReview);
+
+    // Submit feedback
+
+    document.getElementById("feedbackForm")
+        .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name")
+            .value.trim();
+
+        const course = document.getElementById("course")
+            .value;
+
+        const review = document.getElementById("review")
+            .value.trim();
+
+        const message = document.getElementById("message");
+
+        if (!name || !course || !review) {
+            message.textContent =
+                "Please complete all fields.";
+            return;
+        }
+
+        if (selectedRating === 0) {
+            message.textContent =
+                "Please select a star rating.";
+            return;
+        }
+
+        const newReview = {
+            name: name,
+            course: course,
+            rating: selectedRating,
+            review: review,
+            date: new Date().toLocaleDateString()
+        };
+
+        savedReviews.push(newReview);
+
+        displayReview(newReview);
+
+        try {
+            localStorage.setItem(
+                "studentReviews",
+                JSON.stringify(savedReviews)
+            );
+
+            message.textContent =
+                "Thank you! Your review has been submitted.";
+
+        } catch (error) {
+            message.textContent =
+                "Review displayed, but browser storage is unavailable.";
+        }
+
+        this.reset();
+
+        updateStars(0);
+
+    });
+
+</script>
+
+</body>
+</html>
